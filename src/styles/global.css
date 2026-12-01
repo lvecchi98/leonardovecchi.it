@@ -3,9 +3,9 @@
 
 :root {
   /* Sfondo: immagine hyperbloom generata a ogni caricamento (src/scripts/bloom.ts).
-     Il testo sta su un pannello chiaro al 70%; contrasti WCAG nel caso peggiore (colore più scuro della palette sotto il pannello): testo 10.9:1, muted 5.7:1, accento 5.4:1. */
+     Il testo sta su un pannello chiaro al 75%: per QUALSIASI colore di sfondo i contrasti WCAG restano >= testo 9.4:1, muted 4.9:1, accento 4.65:1 (verificato su tutta la griglia sRGB). */
   --bg: #f4ecdf;
-  --panel: rgba(255, 251, 245, 0.7);
+  --panel: rgba(255, 251, 245, 0.75);
   --fg: #121a14;
   --muted: #3f4a42;
   --line: rgba(18, 26, 20, 0.16);
