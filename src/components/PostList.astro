@@ -1,0 +1,24 @@
+---
+import { t, paths, formatDate, type Lang } from '../i18n';
+import type { CollectionEntry } from 'astro:content';
+interface Props { lang: Lang; posts: CollectionEntry<'diario'>[] }
+const { lang, posts } = Astro.props;
+const s = t[lang];
+---
+{posts.length === 0 ? <p class="meta">{s.noPosts}</p> : (
+  <ul class="posts">
+    {posts.map((post) => (
+      <li data-tipo={post.data.tipo}>
+        <a href={`${paths[lang].journal}${post.id}/`}>
+          <span class="tag">{s.cat[post.data.tipo]}</span>
+          <h3>{post.data.title}</h3>
+        </a>
+        <div class="meta">
+          {formatDate(post.data.date, lang)}
+          {post.data.opera && <> · {post.data.opera}{post.data.autore && <> {s.by} {post.data.autore}</>}</>}
+          {post.data.lang !== lang && <> · {post.data.lang.toUpperCase()}</>}
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

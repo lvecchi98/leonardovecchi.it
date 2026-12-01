@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, paths, formatDate, type Lang } from '../i18n';
+import { render, type CollectionEntry } from 'astro:content';
+interface Props { lang: Lang; post: CollectionEntry<'diario'> }
+const { lang, post } = Astro.props;
+const s = t[lang];
+const d = post.data;
+const { Content } = await render(post);
+const other = lang === 'it' ? 'en' : 'it';
+---
+<Base lang={lang} title={d.title} alt={`${paths[other].journal}${post.id}/`}>
+  <article lang={d.lang}>
+    <span class="tag">{s.cat[d.tipo]}</span>
+    <h1>{d.title}</h1>
+    <p class="meta">{formatDate(d.date, lang)}</p>
+    {(d.opera || d.autore || d.voto || d.link) && (
+      <div class="work">
+        {d.opera && <strong>{d.opera}</strong>}{d.autore && <> {s.by} {d.autore}</>}
+        {d.voto && <div class="meta">{s.rating}: {'★'.repeat(d.voto)}{'☆'.repeat(5 - d.voto)}</div>}
+        {d.link && <div><a href={d.link} rel="noopener">{new URL(d.link).hostname} ↗</a></div>}
+      </div>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+  <p><a href={paths[lang].journal}>{s.back}</a></p>
+</Base>

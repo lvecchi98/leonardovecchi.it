@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { t, paths, type Lang } from '../i18n';
+import { profile } from '../data/profile';
+import { getPosts } from '../lib';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base lang={lang} alt={paths[lang === 'it' ? 'en' : 'it'].home}>
+  <h1>{profile.name}</h1>
+  <p class="meta">{profile.role[lang]} · {profile.location[lang]}</p>
+  <p class="lead">{profile.intro[lang]}</p>
+  <p><a href={paths[lang].cv}>{s.cv} →</a></p>
+  <h2>{s.latest}</h2>
+  <PostList lang={lang} posts={posts} />
+  <p><a href={paths[lang].journal}>{s.seeAll} →</a></p>
+</Base>

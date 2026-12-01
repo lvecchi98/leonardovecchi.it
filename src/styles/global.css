@@ -1,0 +1,85 @@
+@import '@fontsource/outfit/300.css';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+
+:root {
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #6b6b66;
+  --line: #e4e3dc;
+  --accent: #8a5a2b;
+  --font: 'Avenir Next', 'Avenir', 'Outfit', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #141413; --fg: #ecebe6; --muted: #9a9993; --line: #2c2c2a; --accent: #d9a46c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #141413; --fg: #ecebe6; --muted: #9a9993; --line: #2c2c2a; --accent: #d9a46c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-weight: 400; font-size: 1.0625rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+em, i { font-style: normal; font-weight: 500; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 .5rem; }
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 500; margin: 3rem 0 1rem; }
+h3 { font-size: 1.1rem; margin: 0; }
+
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+header.site { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; flex-wrap: wrap; }
+header.site .brand { font-weight: 600; text-decoration: none; letter-spacing: .02em; }
+header.site nav { display: flex; gap: 1.25rem; align-items: center; font-size: .95rem; }
+header.site nav a { text-decoration: none; color: var(--muted); }
+header.site nav a[aria-current='page'], header.site nav a:hover { color: var(--fg); }
+.tool { display: inline-flex; align-items: center; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: .2rem .7rem; font: inherit; font-size: .8rem; cursor: pointer; text-decoration: none; }
+.tool:hover { color: var(--fg); border-color: var(--muted); }
+
+main { padding: 2rem 0 4rem; min-height: 60vh; }
+.lead { font-size: 1.25rem; color: var(--muted); font-weight: 300; max-width: 36rem; }
+.meta { color: var(--muted); font-size: .875rem; }
+footer.site { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; font-size: .875rem; color: var(--muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+/* Diario */
+.filters { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+.filters button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { border-top: 1px solid var(--line); padding: 1.1rem 0; }
+.posts li[hidden] { display: none; }
+.posts a { text-decoration: none; }
+.tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+.prose { font-size: 1.1rem; }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--muted); }
+.work { border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin: 1.5rem 0; font-size: .95rem; }
+
+/* CV */
+.cv-item { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; margin-bottom: 2rem; }
+.cv-item .period { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.cv-item ul { grid-column: 1 / -1; margin: .5rem 0 0; padding-left: 1.1rem; }
+.cv-item li { margin-bottom: .35rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .65rem; font-size: .85rem; }
+@media (max-width: 560px) { .cv-item { grid-template-columns: 1fr; } }
+
+@media print {
+  header.site, footer.site, .no-print { display: none !important; }
+  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #ccc; }
+  body { font-size: 10.5pt; }
+  main { padding: 0; }
+  h2 { margin-top: 1.4rem; }
+  .cv-item { break-inside: avoid; margin-bottom: 1rem; }
+  a { text-decoration: none; }
+}

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, paths, type Lang } from '../i18n';
+import { profile } from '../data/profile';
+import { cv, cvLabels } from '../data/cv';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const L = cvLabels[lang];
+---
+<Base lang={lang} title={s.cv} alt={paths[lang === 'it' ? 'en' : 'it'].cv}>
+  <h1>{profile.name}</h1>
+  <p class="meta">
+    {profile.role[lang]} · {profile.location[lang]} ·
+    <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
+    <a href={profile.linkedin}>LinkedIn</a>
+  </p>
+  <p class="no-print"><button class="tool" type="button" id="print">{s.print}</button></p>
+
+  <h2>{L.summary}</h2>
+  <p>{cv.summary[lang]}</p>
+
+  <h2>{L.experience}</h2>
+  {cv.experience.map((x) => (
+    <div class="cv-item">
+      <div><h3>{x.role[lang]}</h3><div>{x.company}</div></div>
+      <div class="period">{x.period[lang]}</div>
+      <ul>{x.bullets[lang].map((b) => <li>{b}</li>)}</ul>
+    </div>
+  ))}
+
+  <h2>{L.education}</h2>
+  {cv.education.map((e) => (
+    <div class="cv-item">
+      <div><h3>{e.degree[lang]}</h3><div>{e.school[lang]}</div></div>
+      <div class="period">{e.grade}</div>
+    </div>
+  ))}
+
+  <h2>{L.skills}</h2>
+  <h3>{L.technical}</h3>
+  <ul class="chips">{cv.skills.technical.map((x) => <li>{x}</li>)}</ul>
+  <h3>{L.software}</h3>
+  <ul class="chips">{cv.skills.software.map((x) => <li>{x}</li>)}</ul>
+  <h3>{L.basic}</h3>
+  <ul class="chips">{cv.skills.basic.map((x) => <li>{x}</li>)}</ul>
+
+  <h2>{L.languages}</h2>
+  <ul class="chips">{cv.languages.map((l) => <li>{l[lang]} · {l.level[lang]}</li>)}</ul>
+
+  <script is:inline>document.getElementById('print').addEventListener('click', () => window.print());</script>
+</Base>

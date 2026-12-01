@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { t, paths, categories, type Lang } from '../i18n';
+import { getPosts } from '../lib';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const posts = await getPosts();
+---
+<Base lang={lang} title={s.journal} description={s.journalIntro} alt={paths[lang === 'it' ? 'en' : 'it'].journal}>
+  <h1>{s.journal}</h1>
+  <p class="lead">{s.journalIntro}</p>
+  <div class="filters" role="group">
+    <button class="tool" type="button" data-filter="" aria-pressed="true">{s.all}</button>
+    {categories.map((c) => <button class="tool" type="button" data-filter={c} aria-pressed="false">{s.cat[c]}</button>)}
+  </div>
+  <PostList lang={lang} posts={posts} />
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    const apply = (f: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+      document.querySelectorAll<HTMLLIElement>('.posts li').forEach((li) => { li.hidden = !!f && li.dataset.tipo !== f; });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter ?? '';
+      apply(f);
+      history.replaceState(null, '', f ? `#${f}` : location.pathname);
+    }));
+    const initial = location.hash.slice(1);
+    if (initial) apply(initial);
+  </script>
+</Base>
