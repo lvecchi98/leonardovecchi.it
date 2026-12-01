@@ -6,7 +6,7 @@ export type Category = (typeof categories)[number];
 export const t = {
   it: {
     home: 'Home',
-    cv: 'CV',
+    cv: 'Esperienze',
     journal: 'Diario',
     journalIntro: 'Quello che leggo, penso, ascolto e guardo.',
     all: 'Tutto',
@@ -15,7 +15,7 @@ export const t = {
     by: 'di',
     rating: 'Voto',
     back: '← Torna al diario',
-    print: 'Scarica PDF',
+    print: 'Scarica il CV in PDF',
     theme: 'Cambia tema',
     otherLang: 'English',
     contacts: 'Contatti',
@@ -25,7 +25,7 @@ export const t = {
   },
   en: {
     home: 'Home',
-    cv: 'CV',
+    cv: 'Experience',
     journal: 'Journal',
     journalIntro: 'What I read, think, listen to and watch.',
     all: 'All',
@@ -34,7 +34,7 @@ export const t = {
     by: 'by',
     rating: 'Rating',
     back: '← Back to the journal',
-    print: 'Download PDF',
+    print: 'Download CV as PDF',
     theme: 'Toggle theme',
     otherLang: 'Italiano',
     contacts: 'Contacts',
@@ -45,8 +45,8 @@ export const t = {
 } as const;
 
 export const paths = {
-  it: { home: '/', cv: '/cv/', journal: '/diario/' },
-  en: { home: '/en/', cv: '/en/cv/', journal: '/en/journal/' },
+  it: { home: '/', cv: '/esperienze/', journal: '/diario/' },
+  en: { home: '/en/', cv: '/en/experience/', journal: '/en/journal/' },
 } as const;
 
 export const formatDate = (d: Date, lang: Lang) =>

@@ -29,7 +29,7 @@ Da browser: su GitHub apri `src/content/diario/`, premi **Add file → Create ne
 
 ## Modificare il CV o la presentazione
 
-- CV: `src/data/cv.ts` (versione italiana e inglese).
+- Esperienze (CV): `src/data/cv.ts` (versione italiana e inglese).
 - Nome, ruolo, email, LinkedIn e presentazione della Home: `src/data/profile.ts`.
 
 ## Sviluppo in locale
