@@ -2,11 +2,12 @@
 @import '@fontsource/outfit/700.css';
 
 :root {
-  --bg: #fafaf7;
+  /* Sfondo: PANTONE 14-4812 TCX Aqua Splash (#85CED1). Contrasti WCAG verificati: testo 9.7:1, muted 5.5:1, accento 5.3:1 */
+  --bg: #85ced1;
   --fg: #1a1a1a;
-  --muted: #6b6b66;
-  --line: #e4e3dc;
-  --accent: #8a5a2b;
+  --muted: #24494b;
+  --line: #5fa9ac;
+  --accent: #7a2e1f;
   /* Tipografia: un solo font, due pesi (500 testo, 700 titoli), quattro dimensioni */
   --w-text: 500;
   --w-bold: 700;
@@ -19,12 +20,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #141413; --fg: #ecebe6; --muted: #9a9993; --line: #2c2c2a; --accent: #d9a46c;
+    --bg: #0d2526; --fg: #e6f4f4; --muted: #93c3c5; --line: #1f4446; --accent: #85ced1;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #141413; --fg: #ecebe6; --muted: #9a9993; --line: #2c2c2a; --accent: #d9a46c;
+  --bg: #0d2526; --fg: #e6f4f4; --muted: #93c3c5; --line: #1f4446; --accent: #85ced1;
   color-scheme: dark;
 }
 
