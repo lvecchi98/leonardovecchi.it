@@ -15,7 +15,6 @@ const L = cvLabels[lang];
     <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
     <a href={profile.linkedin}>LinkedIn</a>
   </p>
-  <p class="no-print"><button class="tool" type="button" id="print">{s.print}</button></p>
 
   <h2>{L.summary}</h2>
   <p>{cv.summary[lang]}</p>
@@ -47,6 +46,4 @@ const L = cvLabels[lang];
 
   <h2>{L.languages}</h2>
   <ul class="chips">{cv.languages.map((l) => <li>{l[lang]} · {l.level[lang]}</li>)}</ul>
-
-  <script is:inline>document.getElementById('print').addEventListener('click', () => window.print());</script>
 </Base>
