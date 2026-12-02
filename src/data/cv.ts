@@ -47,8 +47,8 @@ export const cv = {
     },
   ],
   education: [
-    { degree: { en: 'MSc Automotive Engineering', it: 'Laurea Magistrale in Ingegneria del Veicolo' }, grade: '109/110', school: { en: 'University of Modena and Reggio Emilia', it: 'Università di Modena e Reggio Emilia' } },
-    { degree: { en: 'BSc Automotive Engineering', it: 'Laurea Triennale in Ingegneria del Veicolo' }, grade: '102/110', school: { en: 'University of Modena and Reggio Emilia', it: 'Università di Modena e Reggio Emilia' } },
+    { degree: { en: 'MSc Automotive Engineering', it: 'Laurea Magistrale in Ingegneria del Veicolo' }, school: { en: 'University of Modena and Reggio Emilia', it: 'Università di Modena e Reggio Emilia' } },
+    { degree: { en: 'BSc Automotive Engineering', it: 'Laurea Triennale in Ingegneria del Veicolo' }, school: { en: 'University of Modena and Reggio Emilia', it: 'Università di Modena e Reggio Emilia' } },
   ],
   skills: {
     technical: ['Manufacturing Engineering', 'Industrialization', 'Technology Planning', 'CAPEX', 'Tender Management', 'Supplier Management', 'Continuous Improvement', 'Process Optimization', 'Root Cause Analysis', 'Composite Manufacturing', 'APQP', 'PFMEA', 'DFM', 'Production KPIs (OEE)', 'Business Case & Investment Appraisal'],

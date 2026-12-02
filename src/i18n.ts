@@ -41,8 +41,8 @@ export const t = {
 } as const;
 
 export const paths = {
-  it: { home: '/', cv: '/esperienze/', journal: '/diario/' },
-  en: { home: '/en/', cv: '/en/experience/', journal: '/en/journal/' },
+  en: { home: '/', cv: '/experience/', journal: '/journal/' },
+  it: { home: '/it/', cv: '/it/esperienze/', journal: '/it/diario/' },
 } as const;
 
 export const formatDate = (d: Date, lang: Lang) =>
