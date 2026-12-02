@@ -11,7 +11,7 @@ Sito personale di Leonardo Vecchi: Home, CV e Diario, in italiano e inglese. Cos
 ---
 title: Titolo del post
 date: 2026-12-02
-tipo: letture        # letture | pensieri | ascolti | visioni
+tipo: letture        # letture | pensieri | ascolti | visioni | progetti
 lang: it             # it (predefinito) oppure en
 opera: Titolo del libro, disco o film   # facoltativo
 autore: Nome autore                     # facoltativo

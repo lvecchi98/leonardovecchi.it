@@ -1,6 +1,6 @@
 export type Lang = 'it' | 'en';
 
-export const categories = ['letture', 'pensieri', 'ascolti', 'visioni'] as const;
+export const categories = ['letture', 'pensieri', 'ascolti', 'visioni', 'progetti'] as const;
 export type Category = (typeof categories)[number];
 
 export const t = {
@@ -18,7 +18,7 @@ export const t = {
     otherLang: 'English',
     contacts: 'Contatti',
     noPosts: 'Ancora nessun post.',
-    cat: { letture: 'Letture', pensieri: 'Pensieri', ascolti: 'Ascolti', visioni: 'Visioni' },
+    cat: { letture: 'Letture', pensieri: 'Pensieri', ascolti: 'Ascolti', visioni: 'Visioni', progetti: 'Progetti' },
     dateLocale: 'it-IT',
   },
   en: {
@@ -35,7 +35,7 @@ export const t = {
     otherLang: 'Italiano',
     contacts: 'Contacts',
     noPosts: 'No posts yet.',
-    cat: { letture: 'Reading', pensieri: 'Thoughts', ascolti: 'Listening', visioni: 'Watching' },
+    cat: { letture: 'Reading', pensieri: 'Thoughts', ascolti: 'Listening', visioni: 'Watching', progetti: 'Projects' },
     dateLocale: 'en-GB',
   },
 } as const;
